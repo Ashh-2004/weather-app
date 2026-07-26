@@ -1,0 +1,141 @@
+/* ============================================
+   DESIGN TOKENS
+   Global Weather Intelligence Design System
+   ============================================ */
+
+:root {
+    /* ===== COLOR SYSTEM (Condition-Driven) ===== */
+    
+    /* Backgrounds - Weather State Dependent */
+    --bg-clear: #FFFFFF;
+    --bg-cloudy: #F3F4F6;
+    --bg-rain: #E5E7EB;
+    --bg-storm: #111827;
+    
+    /* Text Colors */
+    --text-primary: #000000;
+    --text-secondary: #374151;
+    --text-inverse: #FFFFFF;
+    --text-muted: #6B7280;
+    
+    /* Alert States */
+    --alert-safe: #065F46;
+    --alert-warning: #92400E;
+    --alert-danger: #7F1D1D;
+    
+    /* Borders */
+    --border-default: #000000;
+    --border-muted: #D1D5DB;
+    
+    /* Functional Colors */
+    --surface-primary: #FFFFFF;
+    --surface-secondary: #F9FAFB;
+    --surface-elevated: #FFFFFF;
+    
+    /* ===== TYPOGRAPHY ===== */
+    
+    /* Font Families */
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+    
+    /* Font Sizes */
+    --text-xs: 0.75rem;      /* 12px */
+    --text-sm: 0.875rem;     /* 14px */
+    --text-base: 1rem;       /* 16px */
+    --text-lg: 1.125rem;     /* 18px */
+    --text-xl: 1.25rem;      /* 20px */
+    --text-2xl: 1.5rem;      /* 24px */
+    --text-3xl: 1.875rem;    /* 30px */
+    --text-4xl: 2.25rem;     /* 36px */
+    --text-5xl: 3rem;        /* 48px */
+    --text-6xl: 3.75rem;     /* 60px */
+    
+    /* Font Weights */
+    --font-normal: 400;
+    --font-medium: 500;
+    --font-semibold: 600;
+    --font-bold: 700;
+    
+    /* Line Heights */
+    --leading-tight: 1.25;
+    --leading-normal: 1.5;
+    --leading-relaxed: 1.75;
+    
+    /* ===== SPACING SYSTEM ===== */
+    --space-xs: 0.25rem;     /* 4px */
+    --space-sm: 0.5rem;      /* 8px */
+    --space-md: 1rem;        /* 16px */
+    --space-lg: 1.5rem;      /* 24px */
+    --space-xl: 2rem;        /* 32px */
+    --space-2xl: 3rem;       /* 48px */
+    --space-3xl: 4rem;       /* 64px */
+    
+    /* ===== LAYOUT ===== */
+    --container-max: 1200px;
+    --container-padding: 24px;
+    --section-gap: 3rem;
+    
+    /* ===== BORDERS ===== */
+    --border-width-thin: 1px;
+    --border-width-medium: 2px;
+    --border-width-thick: 3px;
+    
+    --border-radius-sm: 2px;
+    --border-radius-md: 4px;
+    --border-radius-lg: 8px;
+    
+    /* ===== SHADOWS (Minimal) ===== */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    
+    /* ===== TRANSITIONS ===== */
+    --transition-fast: 100ms ease-in-out;
+    --transition-base: 150ms ease-in-out;
+    --transition-slow: 300ms ease-in-out;
+    
+    /* ===== Z-INDEX SCALE ===== */
+    --z-base: 1;
+    --z-dropdown: 100;
+    --z-sticky: 200;
+    --z-overlay: 300;
+    --z-modal: 400;
+    --z-toast: 500;
+}
+
+/* ===== DARK MODE / STORM MODE (Optional) ===== */
+[data-weather-state="storm"] {
+    --bg-current: var(--bg-storm);
+    --text-current: var(--text-inverse);
+}
+
+[data-weather-state="rain"] {
+    --bg-current: var(--bg-rain);
+    --text-current: var(--text-primary);
+}
+
+[data-weather-state="cloudy"] {
+    --bg-current: var(--bg-cloudy);
+    --text-current: var(--text-primary);
+}
+
+[data-weather-state="clear"] {
+    --bg-current: var(--bg-clear);
+    --text-current: var(--text-primary);
+}
+
+/* ===== TEMPERATURE COLORS ===== */
+.temp-freezing { color: #1E40AF; }      /* Blue - Below 0°C */
+.temp-cold { color: #3B82F6; }          /* Light Blue - 0-10°C */
+.temp-cool { color: #10B981; }          /* Green - 10-20°C */
+.temp-warm { color: #F59E0B; }          /* Orange - 20-30°C */
+.temp-hot { color: #EF4444; }           /* Red - 30-40°C */
+.temp-extreme { color: #DC2626; }       /* Dark Red - Above 40°C */
+
+/* ===== WEATHER CONDITION ICONS (Text-Based) ===== */
+.condition-clear::before { content: '☀'; }
+.condition-cloudy::before { content: '☁'; }
+.condition-rain::before { content: '🌧'; }
+.condition-storm::before { content: '⛈'; }
+.condition-snow::before { content: '❄'; }
+.condition-fog::before { content: '🌫'; }

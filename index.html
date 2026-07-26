@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Global Weather Intelligence - Professional weather forecasting and route planning">
+    <title>Global Weather Intelligence</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles/tokens.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/components.css">
+    
+    <!-- Three.js for Globe -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1 class="app-title">Global Weather Intelligence</h1>
+            <p class="app-subtitle">Professional Forecasting & Route Analysis</p>
+        </header>
+
+        <hr class="section-divider">
+
+        <!-- Current Weather Summary -->
+        <section class="section" id="current-weather-section">
+            <h2 class="section-title">Current Conditions</h2>
+            
+            <div class="location-search">
+                <input 
+                    type="text" 
+                    id="location-input" 
+                    class="search-input" 
+                    placeholder="Enter city name or use globe..."
+                    aria-label="Search location"
+                >
+                <button id="search-btn" class="btn btn-primary">Get Weather</button>
+                <button id="get-location-btn" class="btn btn-secondary">Use My Location</button>
+            </div>
+
+            <div id="current-weather-display" class="weather-display" role="region" aria-live="polite">
+                <p class="placeholder-text">Enter a location or click on the globe to begin</p>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- Interactive Globe -->
+        <section class="section" id="globe-section">
+            <h2 class="section-title">Interactive Global Map</h2>
+            <p class="section-description">Click anywhere on the globe to retrieve weather data for that location</p>
+            
+            <div class="globe-container">
+                <canvas id="globe-canvas"></canvas>
+                <div id="globe-coordinates" class="globe-info" aria-live="polite"></div>
+                <div id="globe-loading" class="globe-loading hidden">Loading location data...</div>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- AI Weather Overview -->
+        <section class="section" id="ai-overview-section">
+            <h2 class="section-title">Weather Intelligence Summary</h2>
+            <div id="ai-summary-display" class="ai-summary" role="region" aria-live="polite">
+                <p class="placeholder-text">Weather analysis will appear here after selecting a location</p>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- Route Planner -->
+        <section class="section" id="route-section">
+            <h2 class="section-title">Route Weather Analysis</h2>
+            
+            <div class="route-planner">
+                <div class="route-inputs">
+                    <div class="input-group">
+                        <label for="route-start">Start Location</label>
+                        <input 
+                            type="text" 
+                            id="route-start" 
+                            class="search-input"
+                            placeholder="e.g., New York"
+                            aria-label="Route start location"
+                        >
+                    </div>
+                    <div class="input-group">
+                        <label for="route-end">Destination</label>
+                        <input 
+                            type="text" 
+                            id="route-end" 
+                            class="search-input"
+                            placeholder="e.g., Boston"
+                            aria-label="Route destination"
+                        >
+                    </div>
+                    <button id="analyze-route-btn" class="btn btn-primary">Analyze Route</button>
+                </div>
+                
+                <div id="route-analysis-display" class="route-analysis" role="region" aria-live="polite">
+                    <p class="placeholder-text">Enter start and destination to analyze route conditions</p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="section-divider">
+
+        <!-- Recommendations -->
+        <section class="section" id="recommendations-section">
+            <h2 class="section-title">Advisory & Recommendations</h2>
+            
+            <div class="recommendations-grid">
+                <!-- Outfit Recommendation -->
+                <div class="recommendation-card">
+                    <h3 class="card-title">Outfit Recommendation</h3>
+                    <div id="outfit-display" class="recommendation-content" aria-live="polite">
+                        <p class="placeholder-text">Select a location to receive outfit advice</p>
+                    </div>
+                </div>
+
+                <!-- Umbrella Decision -->
+                <div class="recommendation-card">
+                    <h3 class="card-title">Umbrella Advisory</h3>
+                    <div id="umbrella-display" class="recommendation-content" aria-live="polite">
+                        <p class="placeholder-text">Select a location to determine umbrella necessity</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p class="footer-text">Weather data provided by Open-Meteo API • Built with semantic HTML, CSS, and vanilla JavaScript</p>
+        </footer>
+    </div>
+
+    <!-- Error Toast -->
+    <div id="error-toast" class="error-toast hidden" role="alert" aria-live="assertive"></div>
+
+    <!-- Scripts -->
+    <script src="scripts/weather.js"></script>
+    <script src="scripts/globe.js"></script>
+    <script src="scripts/ai-summary.js"></script>
+    <script src="scripts/recommendations.js"></script>
+    <script src="scripts/app.js"></script>
+</body>
+</html>
