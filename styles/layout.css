@@ -116,30 +116,60 @@ body {
 .globe-container {
     position: relative;
     width: 100%;
-    max-width: 600px;
+    max-width: 650px;
     margin: 0 auto;
     aspect-ratio: 1;
     border: var(--border-width-medium) solid var(--border-default);
-    background-color: var(--surface-primary);
+    background-color: #0b0f19;
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
 #globe-canvas {
     width: 100%;
     height: 100%;
     display: block;
-    cursor: crosshair;
+    cursor: grab;
+}
+
+#globe-canvas:active {
+    cursor: grabbing;
 }
 
 .globe-info {
     position: absolute;
     top: var(--space-md);
     left: var(--space-md);
-    background-color: rgba(255, 255, 255, 0.95);
-    border: var(--border-width-thin) solid var(--border-default);
-    padding: var(--space-sm) var(--space-md);
+    background-color: rgba(15, 23, 42, 0.85);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    border-radius: var(--border-radius-md);
+    padding: var(--space-xs) var(--space-md);
     font-family: var(--font-mono);
     font-size: var(--text-xs);
+    letter-spacing: 0.05em;
     pointer-events: none;
+    z-index: 10;
+}
+
+.globe-hint {
+    position: absolute;
+    bottom: var(--space-md);
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(15, 23, 42, 0.75);
+    color: #cbd5e1;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 10;
 }
 
 .globe-loading {
@@ -147,11 +177,14 @@ body {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    background-color: rgba(0, 0, 0, 0.8);
-    color: var(--text-inverse);
+    background-color: rgba(15, 23, 42, 0.9);
+    color: #f8fafc;
     padding: var(--space-md) var(--space-lg);
     border-radius: var(--border-radius-md);
     font-size: var(--text-sm);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    z-index: 20;
 }
 
 .globe-loading.hidden {

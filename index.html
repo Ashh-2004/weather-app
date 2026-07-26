@@ -18,6 +18,7 @@
     
     <!-- Three.js for Globe -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 </head>
 <body>
     <div class="app-container">
@@ -59,7 +60,8 @@
             
             <div class="globe-container">
                 <canvas id="globe-canvas"></canvas>
-                <div id="globe-coordinates" class="globe-info" aria-live="polite"></div>
+                <div id="globe-coordinates" class="globe-info" aria-live="polite">LAT: -- / LON: --</div>
+                <div class="globe-hint">Drag to rotate • Scroll to zoom • Click location</div>
                 <div id="globe-loading" class="globe-loading hidden">Loading location data...</div>
             </div>
         </section>
